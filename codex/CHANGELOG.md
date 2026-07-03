@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.17] - 2026-07-03
+
+### Changed
+- Renamed the fork's Home Assistant add-on display name to `Codex (andematt)` and updated repository, image, maintainer, and documentation links to the `andematt/codex-hass` fork
+
 ## [0.2.16] - 2026-07-03
 
 ### Fixed

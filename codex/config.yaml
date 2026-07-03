@@ -1,9 +1,9 @@
-name: Codex
+name: Codex (andematt)
 description: OpenAI Codex App for Home Assistant with terminal access, model controls, and optional Home Assistant MCP integration
-version: "0.2.16"
+version: "0.2.17"
 slug: codex
-url: https://github.com/kecksdigital/codex-hass
-image: ghcr.io/kecksdigital/codex-hass
+url: https://github.com/andematt/codex-hass
+image: ghcr.io/andematt/codex-hass
 arch:
   - amd64
   - aarch64
@@ -14,7 +14,7 @@ ingress: true
 ingress_port: 7681
 ingress_stream: true
 panel_icon: mdi:code-braces
-panel_title: Codex
+panel_title: Codex (andematt)
 homeassistant_api: true
 auth_api: true
 hassio_api: true
