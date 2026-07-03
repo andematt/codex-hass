@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.16] - 2026-07-03
+
+### Fixed
+- Fixed startup-time Codex CLI auto updates by installing npm packages into the persistent writable Codex user prefix instead of the AppArmor-restricted system prefix
+- Allowed AppArmor execution from the persistent Codex data prefix so npm-installed Codex shims can run after updating
+
 ## [0.2.15] - 2026-05-31
 
 ### Fixed

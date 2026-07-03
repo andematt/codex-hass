@@ -42,6 +42,7 @@ profile codex flags=(attach_disconnected,mediate_deleted) {
 
   # App data
   /data/** rwk,
+  /data/** ixmr,
 
   # Home Assistant config - main working directory
   /homeassistant/ r,
