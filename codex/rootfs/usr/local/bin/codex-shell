@@ -25,10 +25,24 @@ repair_codex_config() {
   fi
 }
 
+# SQLite migrations can need temporary files even when the database itself
+# is writable. Create them as the session user, not the root startup process.
+export SQLITE_TMPDIR="$HOME/.sqlite-tmp"
+if ! mkdir -p -m 700 "$SQLITE_TMPDIR" || [[ ! -w "$SQLITE_TMPDIR" || ! -x "$SQLITE_TMPDIR" ]]; then
+  echo "[WARN] Cannot use $SQLITE_TMPDIR; falling back to SQLite's default temp directory." >&2
+  unset SQLITE_TMPDIR
+fi
+
 if command -v codex >/dev/null 2>&1; then
+  # Keep mouse selection in ttyd and avoid the managed background server.
+  # An older CLI in the persistent npm prefix may predate --no-daemon.
+  launch_args=(--no-alt-screen)
+  if codex --no-daemon --help >/dev/null 2>&1; then
+    launch_args+=(--no-daemon)
+  fi
   while true; do
     repair_codex_config
-    codex
+    codex "${launch_args[@]}"
     codex_status=$?
     if [[ "$codex_status" -eq 0 ]]; then
       break
@@ -43,7 +57,7 @@ if command -v codex >/dev/null 2>&1; then
   done
 
   echo
-  echo "[INFO] Codex closed. Starting a shell; run 'codex' to reopen Codex."
+  echo "[INFO] Starting a shell; run 'codex ${launch_args[*]}' to reopen Codex."
 else
   echo "[ERROR] Codex CLI is not installed or is not on PATH."
 fi

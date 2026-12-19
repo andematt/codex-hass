@@ -89,12 +89,11 @@ RUN chmod +x \
 RUN cat > /etc/tmux.conf << 'EOF'
 set -g history-limit 5000
 set -ga terminal-overrides ',xterm*:smcup@:rmcup@'
-set -g mouse on
+# Leave drag selection to the browser, not tmux's private paste buffer.
+set -g mouse off
 set -g xterm-keys on
 set -s set-clipboard on
 set -g allow-passthrough on
-bind -n WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"
-bind -n WheelDownPane select-pane -t= \; send-keys -M
 EOF
 
 RUN ln -sf /etc/tmux.conf /root/.tmux.conf

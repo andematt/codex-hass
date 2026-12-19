@@ -205,5 +205,6 @@ exec ttyd \
   -t "fontSize=${font_size}" \
   -t fontFamily=Monaco,Consolas,monospace \
   -t scrollback=5000 \
+  -t macOptionClickForcesSelection=true \
   -t "theme=${colors}" \
   /usr/local/bin/codex-session

@@ -169,7 +169,9 @@ Useful tmux keys:
 | `Ctrl+b [` | Enter scroll/copy mode |
 | `q` | Exit scroll/copy mode |
 
-If copying text behaves oddly while tmux is active, hold `Ctrl+Shift` while selecting text.
+Drag over terminal text to select it. The browser terminal tries to copy on release. If your browser blocks automatic copying, press `Cmd+C` on macOS or `Ctrl+Shift+C` on Linux/Windows while the text is selected. If an application captures the mouse, hold `Option` on macOS or `Shift` on Linux/Windows while dragging.
+
+The launcher uses inline mode (`--no-alt-screen`) and disables tmux mouse capture so the browser handles selection. With persistence enabled, use `Ctrl+b [` to scroll through tmux history.
 
 ## Codex CLI Updates
 
@@ -200,6 +202,12 @@ Home Assistant then sees the higher version and pulls the matching prebuilt imag
 If a new version does not appear immediately, open the Add-on Store and run **Check for updates** from the menu. Home Assistant may cache custom repository metadata briefly.
 
 ## Troubleshooting
+
+### App server not ready or SQLite error 14
+
+The launcher uses `--no-daemon` when supported and gives SQLite a private scratch directory at `$HOME/.sqlite-tmp`. This does not move or reset your database. Daemon-dependent features such as remote control are unavailable in this mode.
+
+If startup still fails, enter `shell` at the retry prompt. Check available space with `df -h "$CODEX_HOME"` and file permissions with `ls -ld "$CODEX_HOME" "$HOME/.sqlite-tmp" "$CODEX_HOME"/state_*.sqlite*`. Do not delete the database or its journal files. Retry with `codex --no-daemon --no-alt-screen`.
 
 ### The terminal opens but Codex is not authenticated
 

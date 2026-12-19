@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.20] - 2026-12-19
+
+### Fixed
+- Start Codex without the background server when supported and provide a private temporary directory for SQLite migrations
+- Leave drag selection to the browser by starting Codex inline and disabling tmux mouse capture; support Option-drag on macOS
+
 ## [0.2.19] - 2026-12-19
 
 ### Changed
