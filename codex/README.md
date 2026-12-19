@@ -175,7 +175,7 @@ The launcher uses inline mode (`--no-alt-screen`) and disables tmux mouse captur
 
 ## Codex CLI Updates
 
-The image installs Codex CLI `0.179.0` during build. For predictable startup, the App does not auto-update Codex by default.
+The image installs the latest stable Codex CLI (`@openai/codex@latest`) during build. That install is tied to the add-on version, so bumping `codex/config.yaml` refreshes the CLI without pinning a Codex release. For predictable startup, the App does not auto-update Codex by default.
 
 Enable `auto_update_codex` if you want the App to run this on startup:
 

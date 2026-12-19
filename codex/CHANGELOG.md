@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.2.20] - 2026-12-19
 
+### Changed
+- Install `@openai/codex@latest` on each add-on version bump so Docker refreshes the bundled CLI without a manual pin
+
 ### Fixed
 - Start Codex without the background server when supported and provide a private temporary directory for SQLite migrations
 - Leave drag selection to the browser by starting Codex inline and disabling tmux mouse capture; support Option-drag on macOS

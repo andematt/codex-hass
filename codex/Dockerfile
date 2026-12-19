@@ -53,8 +53,12 @@ RUN case "${BUILD_ARCH}" in \
     echo "${TTYD_SHA256}  /usr/bin/ttyd" | sha256sum -c - && \
     chmod +x /usr/bin/ttyd
 
-ARG CODEX_VERSION=0.179.0
-RUN NPM_CONFIG_CACHE=/tmp/npm-cache npm install -g "@openai/codex@${CODEX_VERSION}" \
+# Install npm's `latest` dist-tag on every add-on release. The Home Assistant
+# builder passes BUILD_VERSION from config.yaml; referencing it here busts the
+# Docker layer cache, which an unpinned install alone does not do.
+ARG BUILD_VERSION=dev
+RUN echo "Installing latest Codex CLI for add-on ${BUILD_VERSION}" \
+    && NPM_CONFIG_CACHE=/tmp/npm-cache npm install -g @openai/codex@latest \
     && codex --version \
     && rm -rf /tmp/npm-cache
 
