@@ -173,7 +173,7 @@ If copying text behaves oddly while tmux is active, hold `Ctrl+Shift` while sele
 
 ## Codex CLI Updates
 
-The image installs Codex CLI during build. For predictable startup, the App does not auto-update Codex by default.
+The image installs Codex CLI `0.179.0` during build. For predictable startup, the App does not auto-update Codex by default.
 
 Enable `auto_update_codex` if you want the App to run this on startup:
 

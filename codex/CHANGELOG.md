@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.19] - 2026-12-19
+
+### Changed
+- Pinned the image-installed Codex CLI to `@openai/codex@0.179.0`, the latest stable release, so App updates pick up a current CLI instead of a cached install
+
 ## [0.2.17] - 2026-07-03
 
 ### Changed
